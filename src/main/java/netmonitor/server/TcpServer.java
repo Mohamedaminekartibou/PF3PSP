@@ -95,4 +95,50 @@ public final class TcpServer {
         }
     }
 
+
+    private void shutdownServer() {
+        if (!shutdownRequested.compareAndSet(false, true)) {
+            return;
+        }
+
+        System.out.println("Solicitud de apagado autorizada desde localhost.");
+        broadcaster.enviarNotificacion("SERVER_DOWN|El servidor s'apaga");
+        running.set(false);
+
+        ServerSocket server = serverSocket;
+        if (server != null && !server.isClosed()) {
+            try {
+                server.close(); // Desbloquea accept() en el hilo principal.
+            } catch (IOException exception) {
+                System.err.println("Error cerrando ServerSocket: " + exception.getMessage());
+            }
+        }
+
+        // Desbloquea los readLine() de los ClientHandler activos.
+        cerrarSocketsActivos();
+    }
+
+    private void cerrarSocketsActivos() {
+        for (Socket socket : activeSockets) {
+            try {
+                socket.close();
+            } catch (IOException exception) {
+                System.err.println("Error cerrando una sesión TCP: " + exception.getMessage());
+            }
+        }
+    }
+
+    private void esperarFinalizacionDelPool() {
+        try {
+            if (!pool.awaitTermination(5, TimeUnit.SECONDS)) {
+                pool.shutdownNow();
+                if (!pool.awaitTermination(2, TimeUnit.SECONDS)) {
+                    System.err.println("Algunos hilos no finalizaron dentro del tiempo previsto.");
+                }
+            }
+        } catch (InterruptedException exception) {
+            pool.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
+    }
 }

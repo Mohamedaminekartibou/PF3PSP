@@ -3,6 +3,7 @@ package netmonitor.server;
 import java.util.ArrayList;
 import java.util.List;
 
+//  protege el registro compartido de clientes
 
 public final class ClientRegistry {
 

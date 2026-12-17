@@ -3,6 +3,9 @@ package netmonitor.server;
 import java.net.InetAddress;
 import java.util.Objects;
 
+
+ // Información UDP necesaria para enviar notificaciones a un cliente.
+
 public final class ClientInfo {
 
     private final InetAddress address;

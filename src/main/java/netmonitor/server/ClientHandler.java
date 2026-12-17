@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalTime;
 import java.util.function.Consumer;
 
-/** Atiende la sesión TCP de un cliente en un hilo independiente. */
+/* Atiende la sesión TCP de un cliente en un hilo independiente c */
 public final class ClientHandler implements Runnable {
 
     private static final int HANDSHAKE_TIMEOUT_MS = 15_000;

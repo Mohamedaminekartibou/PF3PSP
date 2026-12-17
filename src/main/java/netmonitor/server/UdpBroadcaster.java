@@ -7,7 +7,7 @@ import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/** Envía notificaciones UDP a todos los clientes registrados. */
+/* envía notificaciones UDP a todos los clientes registrados. */
 public final class UdpBroadcaster implements AutoCloseable {
 
     public static final int UDP_SERVER_PORT = 6000;

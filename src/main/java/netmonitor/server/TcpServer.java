@@ -11,7 +11,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* Servidor principal TCP. */
+/** Servidor principal TCP concurrent de NetMonitor. */
 public final class TcpServer {
 
     public static final int TCP_SERVER_PORT = 5000;
@@ -95,7 +95,11 @@ public final class TcpServer {
         }
     }
 
-
+    /*
+      Se invoca únicamente si SHUTDOWN procede de una conexión loopback.
+      Primero avisa por UDP
+      Después deja de aceptar conexiones y cierra las sesiones.
+     */
     private void shutdownServer() {
         if (!shutdownRequested.compareAndSet(false, true)) {
             return;

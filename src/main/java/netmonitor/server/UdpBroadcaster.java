@@ -21,4 +21,36 @@ public final class UdpBroadcaster implements AutoCloseable {
         this.socket = new DatagramSocket(UDP_SERVER_PORT);
     }
 
+
+    public synchronized void enviarNotificacion(String message) {
+        if (socket.isClosed()) {
+            return;
+        }
+
+        byte[] data = message.getBytes(StandardCharsets.UTF_8);
+        List<ClientInfo> clientsCopy = registry.obtenirCopiaClients();
+
+        for (ClientInfo client : clientsCopy) {
+            try {
+                DatagramPacket packet = new DatagramPacket(
+                        data,
+                        data.length,
+                        client.getAddress(),
+                        client.getUdpPort()
+                );
+                socket.send(packet);
+            } catch (IOException exception) {
+                // Un fallo al enviar a un cliente no debe impedir avisar a los demás.
+                System.err.println("No se pudo enviar UDP a " + client + ": "
+                        + exception.getMessage());
+            }
+        }
+    }
+
+    @Override
+    public synchronized void close() {
+        if (!socket.isClosed()) {
+            socket.close();
+        }
+    }
 }

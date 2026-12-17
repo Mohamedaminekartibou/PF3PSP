@@ -46,7 +46,32 @@ public final class TcpClient {
             System.out.println("Puerto UDP local: " + udpPort);
 
             boolean connected = true;
-            
+            while (connected) {
+                mostrarMenu();
+                System.out.print("Selecciona una opción: ");
+
+                if (!keyboard.hasNextLine()) {
+                    break;
+                }
+
+                String option = keyboard.nextLine().trim();
+                String command;
+
+                switch (option) {
+                    case "1" -> command = "TIME";
+                    case "2" -> {
+                        System.out.print("Texto para enviar: ");
+                        String message = keyboard.hasNextLine() ? keyboard.nextLine() : "";
+                        command = "ECHO " + message;
+                    }
+                    case "3" -> command = "COUNT";
+                    case "4" -> command = "BYE";
+                    case "5" -> command = "SHUTDOWN";
+                    default -> {
+                        System.out.println("Opción no válida. Elige un número del 1 al 5.");
+                        continue;
+                    }
+                }
 
                 serverOutput.println(command);
                 String response = serverInput.readLine();

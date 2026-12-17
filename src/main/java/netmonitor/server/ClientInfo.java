@@ -3,12 +3,10 @@ package netmonitor.server;
 import java.net.InetAddress;
 import java.util.Objects;
 
-
 public final class ClientInfo {
 
     private final InetAddress address;
     private final int udpPort;
-
 
     public ClientInfo(InetAddress address, int udpPort) {
         this.address = Objects.requireNonNull(address, "La dirección IP no puede ser null");
@@ -24,5 +22,26 @@ public final class ClientInfo {
 
     public int getUdpPort() {
         return udpPort;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (!(object instanceof ClientInfo other)) {
+            return false;
+        }
+        return udpPort == other.udpPort && address.equals(other.address);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(address, udpPort);
+    }
+
+    @Override
+    public String toString() {
+        return address.getHostAddress() + ":" + udpPort;
     }
 }

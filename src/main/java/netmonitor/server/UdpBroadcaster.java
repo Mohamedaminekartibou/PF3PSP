@@ -1,9 +1,14 @@
 package netmonitor.server;
 
+import java.io.IOException;
+import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.SocketException;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 
-public class UdpBroadcaster {
+/** Envía notificaciones UDP a todos los clientes registrados. */
+public final class UdpBroadcaster implements AutoCloseable {
 
     public static final int UDP_SERVER_PORT = 6000;
 

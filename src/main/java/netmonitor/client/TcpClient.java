@@ -10,7 +10,10 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
-/* Cliente NetMonitor: comandos por TCP y alertas asíncronas por UDP. */
+/* Cliente NetMonitor: comandos por TCP y alertas asíncronas por UDP.
+    Por ejemplo, cuando un cliente envía ECHO,
+    recibe un OK por TCP y los clientes reciben el mensaje mediante UDP.
+ */
 public final class TcpClient {
 
     private static final String DEFAULT_HOST = "127.0.0.1";
